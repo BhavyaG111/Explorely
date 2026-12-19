@@ -25,6 +25,7 @@ import SwiftUI
     var isAlertPresented: Bool = false
     var isLoading: Bool = false
     var isNavigateToHome: Bool = false
+   
 
     // MARK: - INIT Function
     init(repository: AuthRepository) {
@@ -102,7 +103,6 @@ extension LoginViewModel {
             let userModel = try await repository.login(email: email, password: password)
             Utility.shared.setUserType(user: .loggedIn)
             UserModel.currentUser = userModel
-//            isNavigateToHome = true
         } catch {
             print("Error:", error.localizedDescription.debugDescription)
             setupAlertValues(show: true, msg: error.localizedDescription, type: .error)

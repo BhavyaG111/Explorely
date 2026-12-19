@@ -14,6 +14,7 @@ struct LoginView: View {
     @AppStorage("Explorely_email") var email: String = ""
     @Environment(PreLoginNavCoordinator.self) private var navCoordinator
     @Environment(AppRouter.self) private var appRouter
+    @FocusState private var focusField: FocusFields?
 
     // MARK: - INIT Function
     init(viewModel: LoginViewModel) {
@@ -72,6 +73,11 @@ struct LoginView: View {
         .keyboardType(.emailAddress)
         .modifier(TextFieldModifier())
         .textContentType(.emailAddress)
+        .focused($focusField, equals: .email)
+        .submitLabel(.next)
+        .onSubmit {
+            focusField = .password
+        }
     }
     
     var textFieldPassword: some View {
@@ -80,6 +86,11 @@ struct LoginView: View {
         }
         .keyboardType(.default)
         .textContentType(.password)
+        .focused($focusField, equals: .password)
+        .submitLabel(.done)
+        .onSubmit {
+            focusField = nil
+        }
     }
     
     var buttonSubmit: some View {

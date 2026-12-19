@@ -141,11 +141,18 @@ enum BookingNavigatationType {
     case bookingDetails
 }
 
+enum FocusFields: Hashable {
+    case email
+    case password
+    case name
+    case reTypePassword
+}
+
 final class Utility {
     
     static let shared = Utility()
     
-    static let appTheme = AppTheme.light
+    static var appTheme = AppTheme.light
     var userType: AppUserType = .loggedIn
     
     //Supabase DB constants
@@ -160,6 +167,10 @@ final class Utility {
     
     func setUserType(user: AppUserType) {
         userType = user
+    }
+    
+    static func changeAppTheme(theme: AppTheme) {
+        appTheme = theme
     }
 }
 

@@ -67,7 +67,7 @@ struct ProfileView: View {
 extension ProfileView {
     
     var profileViewContainer: some View {
-        Form {
+        List {
             if Utility.shared.userType == .guest {
                 viewGuestProfileMenu
                     .listRowBackground(Utility.appTheme.backgroundColor)
@@ -78,6 +78,7 @@ extension ProfileView {
                     .listRowSeparatorTint(Utility.appTheme.backgroundSecondaryColor)
             }
         }
+        .listStyle(.insetGrouped)
     }
     
     var viewLoggedInUserProfileMenu: some View {

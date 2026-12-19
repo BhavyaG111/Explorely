@@ -12,50 +12,47 @@ enum AppTheme {
     case dark
     
     var accentColor: Color {
-        switch self {
-//        case .dark : return AppColors.backgroundPrimary
-        default: return AppColors.accent
-        }
+        return AppColors.accent
     }
     
     var backgroundColor: Color {
         switch self {
-//        case .dark : return AppColors.backgroundPrimary
+        case .dark : return AppColors.appBlack
         default: return AppColors.backgroundPrimary
         }
     }
     
     var backgroundSecondaryColor: Color {
         switch self {
-//        case .dark : return AppColors.backgroundPrimary
+        case .dark : return AppColors.appBlack.opacity(0.7)
         default: return AppColors.backgroundSecondary
         }
     }
     
     var placeholderColor: Color {
         switch self {
-//        case .dark : return AppColors.backgroundPrimary
+        case .dark : return AppColors.darkGray
         default: return AppColors.placeholderLight
         }
     }
     
     var textPrimaryColor: Color {
         switch self {
-//        case .dark : return AppColors.textPrimary
+        case .dark : return AppColors.appWhite
         default: return AppColors.textPrimary
         }
     }
     
     var textSecondayColor: Color {
         switch self {
-//        case .dark : return AppColors.textHeadline
+        case .dark : return AppColors.appWhite.opacity(0.6)
         default: return AppColors.textSecondary
         }
     }
     
     var textHeadlineColor: Color {
         switch self {
-//        case .dark : return AppColors.textHeadline
+        case .dark : return AppColors.appBlack
         default: return AppColors.textHeadline
         }
     }

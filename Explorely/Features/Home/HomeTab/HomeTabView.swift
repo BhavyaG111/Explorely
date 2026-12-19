@@ -12,7 +12,8 @@ struct HomeTabView: View {
     // MARK: - PROPERTIES
     @State private(set) var viewModel: HomeTabViewModel
     @State private var coordinator = HomeNavigtionCoordinator()
-    
+    @Namespace private var destinationNameSpace
+
     // MARK: - INIT Function
     init(viewModel: HomeTabViewModel) {
         self.viewModel = viewModel
@@ -154,7 +155,7 @@ extension HomeTabView {
     }
     
     private func showSettings() -> some View  {
-        SettingsView()
+        SettingsView(viewModel: SettingViewModel())
     }
     
     private func showBookingList() -> some View {
