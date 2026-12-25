@@ -80,7 +80,7 @@ struct BookingListView: View {
                 .foregroundStyle(Utility.appTheme.appBlack)
         }
         .buttonStyle(.glassProminent)
-        .tint(Utility.appTheme.lightGrayBackgroundColor)
+        .tint(Utility.appTheme.buttonBackgroundPrimary)
     }
 }
 

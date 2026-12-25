@@ -40,7 +40,6 @@ struct DestinationCardView: View {
         .background(Utility.appTheme.backgroundColor)
     }
     
-    
     var imageDestination: some View {
         Group {
             if let imageURL = URL(string: destination.imageURL ?? "") {
@@ -52,7 +51,8 @@ struct DestinationCardView: View {
                         .clipped()
                 } placeholder: {
                     ProgressView()
-                        .frame(maxWidth: .infinity)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(Utility.appTheme.accentColor.opacity(0.7))
                 }
             } else {
                 placeholderImageView
@@ -63,7 +63,7 @@ struct DestinationCardView: View {
     var placeholderImageView: some View {
         Image(systemName: "mountain.2")
             .font(AppFonts.ExtraLargeTitle)
-            .foregroundStyle(Utility.appTheme.lightGrayBackgroundColor)
+            .foregroundStyle(Utility.appTheme.accentColor)
             .frame(maxWidth: .infinity)
     }
     

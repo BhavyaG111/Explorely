@@ -89,7 +89,7 @@ struct SavedView: View {
                 .foregroundStyle(Utility.appTheme.appBlack)
         }
         .buttonStyle(.glassProminent)
-        .tint(Utility.appTheme.lightGrayBackgroundColor)
+        .tint(Utility.appTheme.buttonBackgroundPrimary)
     }
     
     var buttonSearch: some View {
@@ -100,7 +100,7 @@ struct SavedView: View {
                 .foregroundStyle(Utility.appTheme.appBlack)
         }
         .buttonStyle(.glassProminent)
-        .tint(Utility.appTheme.lightGrayBackgroundColor)
+        .tint(Utility.appTheme.buttonBackgroundPrimary)
     }
 }
 

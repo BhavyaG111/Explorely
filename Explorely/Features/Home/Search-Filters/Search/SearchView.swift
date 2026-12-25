@@ -52,7 +52,7 @@ struct SearchView: View {
         .frame(maxWidth: .infinity)
         .background(backgroundColor)
         .clipShape(Capsule())
-        .shadow(radius: 2)
+        .shadow(color: Utility.appTheme.shadowColor, radius: 2)
     }
     
     var searchBar: some View {

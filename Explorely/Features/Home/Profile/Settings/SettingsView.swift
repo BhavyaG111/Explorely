@@ -11,7 +11,8 @@ struct SettingsView: View {
     
     // MARK: - PROPERTIES
     @State private var viewModel: SettingViewModel
-    
+    @AppStorage("Explorely_Theme") var appTheme: String = ""
+
     // MARK: - INIT Function
     init(viewModel: SettingViewModel) {
         self.viewModel = viewModel
@@ -21,7 +22,7 @@ struct SettingsView: View {
     var body: some View {
         settingContainerView
             .scrollContentBackground(.hidden)
-            .background(Utility.appTheme.backgroundColor)
+            .background(Utility.appTheme.backgroundSecondaryColor)
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
     }
@@ -29,7 +30,9 @@ struct SettingsView: View {
     
     var settingContainerView: some View {
         Form {
-            themeView
+            Section {
+                themeView
+            }
         }
     }
     
@@ -40,7 +43,9 @@ struct SettingsView: View {
                     .font(AppFonts.title)
             }
             .onChange(of: viewModel.isDarkMode) { oldValue, newValue in
-                Utility.changeAppTheme(theme:  newValue ? .dark : .light)
+                let theme: AppTheme = newValue ? .dark : .light
+                appTheme = theme.storageValue
+                Utility.changeAppTheme(theme: theme)
             }
             
         }

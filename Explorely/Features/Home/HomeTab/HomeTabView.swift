@@ -82,7 +82,7 @@ struct HomeTabView: View {
                 .foregroundStyle(Utility.appTheme.appBlack)
         }
         .buttonStyle(.glassProminent)
-        .tint(Utility.appTheme.lightGrayBackgroundColor)
+        .tint(Utility.appTheme.buttonBackgroundPrimary)
     }
 }
 
@@ -106,8 +106,7 @@ extension HomeTabView {
         .tag(tabViewItem)
     }
     
-    private func handleNavigation(route: HomeRoute) -> some View {
-        Group {
+   @ViewBuilder private func handleNavigation(route: HomeRoute) -> some View {
             switch route {
             case .destinationDetails(let id, let details):
                 showDestinationDetails(id: id, details: details)
@@ -131,7 +130,6 @@ extension HomeTabView {
                 showBookingDetails(bookingModel: bookingModel, destination: destination)
             default : Text("Screen Missing")
             }
-        }
     }
     
     private func showDestinationDetails(id: UUID, details: DestinationModel?) -> some View {

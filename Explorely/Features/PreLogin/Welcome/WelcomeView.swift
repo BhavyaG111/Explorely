@@ -193,7 +193,7 @@ extension WelcomeView {
                     .overlay(
                         Text("Go")
                             .font(.body).bold()
-                            .foregroundStyle(Utility.appTheme.textHeadlineColor)
+                            .foregroundStyle(Utility.appTheme.appWhite)
                             .offset(x: padding + offset)
                     )
                     .gesture(

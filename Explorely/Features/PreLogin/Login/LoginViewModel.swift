@@ -25,7 +25,6 @@ import SwiftUI
     var isAlertPresented: Bool = false
     var isLoading: Bool = false
     var isNavigateToHome: Bool = false
-   
 
     // MARK: - INIT Function
     init(repository: AuthRepository) {

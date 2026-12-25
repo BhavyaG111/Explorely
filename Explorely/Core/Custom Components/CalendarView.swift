@@ -165,7 +165,7 @@ struct CalendarView: View {
         LazyVGrid(columns: columnLayout) {
             ForEach(daysOfMonth.enumerated(), id: \.self.offset) { offset, element in
                 Text("\(element.date.components.day)")
-                    .foregroundStyle(element.type == .current ? .black : .black.opacity(0.3) )
+                    .foregroundStyle(element.type == .current ? Utility.appTheme.textPrimaryColor : Utility.appTheme.textSecondayColor.opacity(0.7) )
                     .frame(width: 40, height: 40)
                     .background(selectedDates.contains(element.date) ? .accent.opacity(0.5) : (element.date.isToday ? .red.opacity(0.5) : .clear))
                     .clipShape(.circle)

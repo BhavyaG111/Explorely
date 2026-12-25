@@ -23,7 +23,7 @@ struct TextFieldModifier: ViewModifier {
             .foregroundStyle(textColor)
             if showBottomBorder {
                 Divider()
-                    .foregroundStyle(.accent)
+                    .background(.accent)
                     .frame(height: 2)
                     .padding(.horizontal, padding)
             }

@@ -11,7 +11,7 @@ import Foundation
 @Observable class HomeViewModel {
  
     // MARK: - PROPERTIES
-    // Repostory Properties
+    // Repository Properties
     private(set) var repository: HomeRepository
     // Loading/Alert Properties
     var alertInfo: (type: AlertType, msg: String) = (type: .info, msg: "")

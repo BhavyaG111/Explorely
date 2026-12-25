@@ -11,7 +11,7 @@ import Foundation
 @Observable class ProfileViewModel {
  
     // MARK: - PROPERTIES
-    // Repostory Properties
+    // Repository Properties
     private(set) var authRepository: AuthRepository
     private(set) var profileRepository: ProfileRepository
     // Data Model Properties
